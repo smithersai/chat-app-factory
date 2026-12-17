@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fieldwork</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/chat.mjs"></script>
+  </head>
+  <body>
+    <div id="app">
+      <aside aria-label="Conversations">
+        <div class="brand">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 12 12 1v11H1Zm13 0V1l11 11H14ZM1 14h11v11L1 14Zm13 0h11L14 25Z"
+            /></svg
+          ><strong id="brand"></strong>
+        </div>
+        <button id="new">
+          <svg
+            viewBox="0 0 20 20"
+            width="17"
+            height="17"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M3 10h14M10 3v14" /></svg
+          >New chat
+        </button>
+        <h2>Conversations</h2>
+        <nav id="threads"></nav>
+        <footer>
+          <span>Saved in this browser</span
+          ><button id="clear">Delete chat</button>
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <button id="menu" aria-label="Conversations">☰</button
+          ><strong id="threadTitle"></strong><span class="local">Local</span>
+        </header>
+        <section id="timeline" aria-label="Conversation"></section>
+        <div class="bottom">
+          <div id="status" role="status"></div>
+          <div id="examples"></div>
+          <form id="composer">
+            <textarea
+              id="draft"
+              rows="2"
+              maxlength="2000"
+              aria-label="Message"
+              placeholder="Compare numbers or make a plan…"
+            ></textarea
+            ><button id="send" aria-label="Send" type="submit">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 17V3m-6 6 6-6 6 6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+    <section id="focus" aria-label="Expanded view" hidden></section>
+  </body>
+</html>

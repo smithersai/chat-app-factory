@@ -1,0 +1,21 @@
+import { reply } from "./contracts.mjs"
+export function plan(text) {
+  const input = text.replace(/^\/?plan\b\s*/i, ""),
+    colon = input.indexOf(":")
+  const steps = input
+    .slice(colon + 1)
+    .split(";")
+    .map((x) => x.trim())
+  if (steps.length > 32 || steps.some((s) => !s))
+    return reply(
+      "text",
+      "Add tasks",
+      "Use up to 32 steps separated by semicolons. Try Plan: Write; Review; Ship",
+    )
+  return reply(
+    "plan",
+    colon > 0 ? input.slice(0, colon) : "Checklist",
+    "Check off each task as you go.",
+    steps.map((label) => ({ label, value: 0 })),
+  )
+}

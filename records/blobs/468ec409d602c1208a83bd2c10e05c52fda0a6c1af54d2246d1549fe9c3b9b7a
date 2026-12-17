@@ -1,0 +1,3 @@
+# Local chat server
+
+Boot from an empty workspace. Serve only named browser resources and settings. Limit requests, validate JSON, bind IPv4 loopback, reject foreign origins and host headers, no telemetry. Return a real workflow result per POST. Do not serve raw agent code from the server directory.

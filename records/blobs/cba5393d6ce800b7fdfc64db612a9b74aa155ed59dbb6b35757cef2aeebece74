@@ -1,0 +1,5 @@
+# Turn a message into tasks
+
+plan(text) converts “Plan a launch: Review; Ship” or “/plan One; Two” to an editable plan reply. Respect semicolon-separated labels and keep order. Reject missing steps and over 32 items with a short explanatory text reply.
+
+Urgent tasks first. Accept a leading ! on an item. Move these to the beginning in stable order and replace the marker with “Urgent · ”. Keep the rest in input order. Reject a bare marker. Count urgent items in the reply. Include mixed-order, invalid and plain examples.

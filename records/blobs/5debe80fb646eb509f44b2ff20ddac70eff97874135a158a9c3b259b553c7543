@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { compare } from "../src/compare.mjs"
+test("parses ordered comparison without dropping malformed data", () => {
+  const r = compare("Compare visitors: New York 2.5, South Bay 0, Oslo 12")
+  assert.deepEqual(
+    r.rows.map((x) => x.label),
+    ["New York", "South Bay", "Oslo"],
+  )
+  assert.equal(r.title, "visitors")
+  assert.match(r.summary, /14\.5/)
+  for (const val of ["West -2", "East 3, ?", Array(33).fill("L 2").join(",")])
+    assert.equal(compare("/compare " + val).kind, "text")
+})

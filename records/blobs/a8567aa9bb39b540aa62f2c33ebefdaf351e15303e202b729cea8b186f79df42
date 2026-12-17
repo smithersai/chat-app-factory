@@ -1,0 +1,9 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+test("styles are local and adapt to the user", () => {
+  const css = readFileSync(new URL("../public/app.css", import.meta.url), "utf8")
+  for (const feature of [":focus-visible", "prefers-reduced-motion", "max-width", "--accent"])
+    assert(css.includes(feature))
+  assert.doesNotMatch(css, /https?:|@import/i)
+})

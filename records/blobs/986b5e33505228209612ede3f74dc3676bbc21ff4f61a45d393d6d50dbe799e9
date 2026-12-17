@@ -1,0 +1,3 @@
+# Registered chat workflows
+
+Use real Smithers imports @smthrs/flow Action, Flow and Interpreter, @smthrs/plan Node, @smthrs/engine FlowEngine and effect. Define separate flows for compare, plan and help, scoped to pure, sealed transformations. Select via the first word or slash command. No provider, file or network access. Return a fresh execution ID, actual flow name and typed JSON reply.

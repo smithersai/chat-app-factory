@@ -1,0 +1,15 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { ask } from "../src/workflow.js"
+test("parallel turns get isolated executions", async () => {
+  const res = await Promise.all(
+    ["/compare A 3, B 4", "Plan: Test; Fix", "Hello", "/compare A 3, B 4"].map(ask),
+  )
+  assert.deepEqual(
+    res.map((x) => x.reply.kind),
+    ["chart", "plan", "text", "chart"],
+  )
+  assert.equal(new Set(res.map((x) => x.executionId)).size, 4)
+  assert.match(res[0].flow, /compare/i)
+  await assert.rejects(ask(" "))
+})

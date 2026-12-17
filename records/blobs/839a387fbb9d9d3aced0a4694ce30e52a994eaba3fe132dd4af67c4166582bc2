@@ -1,0 +1,90 @@
+const newThread = () => ({ id: crypto.randomUUID(), title: "New chat", draft: "", turns: [] })
+function valid(s) {
+  const ids = new Set()
+  return (
+    Array.isArray(s?.threads) &&
+    s.threads.some((t) => t.id === s.active) &&
+    s.threads.every(
+      (t) =>
+        typeof t.id === "string" &&
+        typeof t.title === "string" &&
+        typeof t.draft === "string" &&
+        Array.isArray(t.turns) &&
+        t.turns.every((v) => {
+          const r = v.reply
+          if (!/^[\w-]+$/.test(v.id) || ids.has(v.id)) return false
+          ids.add(v.id)
+          return (
+            typeof v.question === "string" &&
+            typeof v.flow === "string" &&
+            ["chart", "plan", "text"].includes(r.kind) &&
+            typeof r.title === "string" &&
+            typeof r.summary === "string" &&
+            Array.isArray(r.rows) &&
+            r.rows.every((x) => typeof x.label === "string" && Number.isFinite(x.value))
+          )
+        }),
+    )
+  )
+}
+export function open(store, namespace) {
+  const key = "workspace/v1/" + namespace
+  const first = newThread()
+  let state = { threads: [first], active: first.id }
+  try {
+    const read = JSON.parse(store.getItem(key))
+    if (valid(read)) state = read
+  } catch {}
+  const save = () => store.setItem(key, JSON.stringify(state))
+  const current = () => state.threads.find((t) => t.id === state.active)
+  const select = (id) => {
+    if (state.threads.some((t) => t.id === id)) {
+      state.active = id
+      save()
+    }
+  }
+  const create = () => {
+    const t = newThread()
+    state.threads.unshift(t)
+    select(t.id)
+    return t
+  }
+  const find = (id) =>
+    state.threads.find((t) => t.turns.some((v) => v.id === id))?.turns.find((v) => v.id === id)
+  return {
+    state,
+    current,
+    create,
+    select,
+    find,
+    draft(text) {
+      current().draft = text
+      save()
+    },
+    clear() {
+      state.threads = state.threads.filter((t) => t.id !== state.active)
+      if (state.threads.length) select(state.threads[0].id)
+      else create()
+    },
+    append(threadId, question, result) {
+      const thread = state.threads.find((t) => t.id === threadId)
+      if (!thread || find(result.executionId)) return
+      const turn = { ...result, id: result.executionId, question, mode: "chart" }
+      if (!thread.turns.length) thread.title = question.split(":")[0].slice(0, 44)
+      thread.turns.push(turn)
+      save()
+      return turn
+    },
+    change(id, event, index) {
+      const t = find(id)
+      if (!t) return
+      if (event === "toggle" && t.reply.kind === "plan" && t.reply.rows[index])
+        t.reply.rows[index].value = 1 - t.reply.rows[index].value
+      if (t.reply.kind === "chart") {
+        if (event === "sort") t.sorted = !t.sorted
+        if (event === "chart" || event === "table") t.mode = event
+      }
+      save()
+    },
+  }
+}

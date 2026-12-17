@@ -1,0 +1,29 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { open } from "../public/session.mjs"
+test("restores independent threads, drafts, tasks and modes", () => {
+  const data = new Map(),
+    store = { getItem: (k) => data.get(k), setItem: (k, v) => data.set(k, v) }
+  const app = open(store, "x"),
+    first = app.current().id
+  const result = (id, kind) => ({
+    executionId: id,
+    flow: "f",
+    reply: { kind, title: "A", summary: "S", rows: [{ label: "B", value: 0 }] },
+  })
+  app.append(first, "plan", result("1", "plan"))
+  app.change("1", "toggle", 0)
+  app.draft("saved")
+  app.create()
+  app.append(app.current().id, "compare", result("2", "chart"))
+  app.change("2", "table")
+  const copy = open(store, "x")
+  assert.equal(copy.current().draft, "")
+  assert.equal(copy.find("2").mode, "table")
+  copy.select(first)
+  assert.equal(copy.current().draft, "saved")
+  assert.equal(copy.find("1").reply.rows[0].value, 1)
+  assert(!copy.find("nobody"))
+  assert.equal(copy.current().turns.length, 1)
+  assert.equal(open({ getItem: () => "{bad", setItem() {} }, "x").current().turns.length, 0)
+})

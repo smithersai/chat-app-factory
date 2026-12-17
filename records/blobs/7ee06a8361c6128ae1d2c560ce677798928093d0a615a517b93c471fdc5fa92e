@@ -1,0 +1,7 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { viewId } from "../public/chat.mjs"
+test("only local view ids can be selected", () => {
+  assert.equal(viewId("#view/abc-12"), "abc-12")
+  for (const hash of ["#view/", "http://foreign", "#view/../../a", "#x", "#view/<b>"]) assert(!viewId(hash))
+})

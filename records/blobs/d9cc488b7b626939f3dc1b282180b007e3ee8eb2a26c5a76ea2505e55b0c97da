@@ -1,0 +1,14 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { plan } from "../src/plan.mjs"
+test("a real checklist", () => {
+  const r = plan("Plan a launch: Go;   Review")
+  assert.equal(r.title, "a launch")
+  assert.deepEqual(r.rows, [
+    { label: "Go", value: 0 },
+    { label: "Review", value: 0 },
+  ])
+  assert.equal(plan("/plan Ship").rows.length, 1)
+  for (const text of ["", "a;;b", Array(33).fill("step").join(";")])
+    assert.equal(plan("/plan " + text).kind, "text")
+})

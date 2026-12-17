@@ -1,0 +1,88 @@
+export const ordered = (turn) =>
+  turn.sorted ? [...turn.reply.rows].sort((a, b) => b.value - a.value) : turn.reply.rows
+function el(tag, cls = "", text = "") {
+  const n = document.createElement(tag)
+  n.className = cls
+  n.textContent = text
+  return n
+}
+const format = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 })
+export function render(turn, full, dispatch) {
+  const r = turn.reply
+  if (r.kind === "text") return el("p", "plain", r.summary)
+  const card = el("article", "card"),
+    head = el("div", "card-head"),
+    tools = el("div", "tools")
+  function button(label, action, selected) {
+    const b = el("button", action, label)
+    b.setAttribute("aria-label", label)
+    b.title = label
+    if (selected != null) b.setAttribute("aria-pressed", String(selected))
+    b.onclick = () => dispatch(action)
+    tools.append(b)
+    return b
+  }
+  const title = el("h2", "", r.title)
+  head.append(title, tools)
+  card.append(head)
+  if (r.kind === "chart") {
+    button(turn.sorted ? "Original order" : "Sort by value", "sort")
+    button("Chart", "chart", turn.mode !== "table")
+    button("Table", "table", turn.mode === "table")
+  }
+  const size = full ? button("Restore to chat", "collapse") : button("Expand view", "expand")
+  size.textContent = full ? "↙  Back to chat" : "⛶"
+  const rows = ordered(turn)
+  if (r.kind === "plan") {
+    const done = rows.reduce((a, b) => a + b.value, 0)
+    card.append(el("p", "count", done + " of " + rows.length + " complete"))
+    const progress = el("progress", "progress")
+    progress.max = rows.length
+    progress.value = done
+    progress.setAttribute("aria-label", "Progress")
+    card.append(progress)
+    rows.forEach((row, i) => {
+      const task = el("label", "task"),
+        box = el("input")
+      box.type = "checkbox"
+      box.checked = !!row.value
+      box.onchange = () => dispatch("toggle", i)
+      task.append(box, el("span", "", row.label))
+      card.append(task)
+    })
+  } else {
+    const total = rows.reduce((v, row) => v + row.value, 0)
+    const stats = el("div", "stats")
+    stats.append(el("strong", "", format.format(total)), el("span", "", "Total"))
+    card.append(stats)
+    if (turn.mode === "table") {
+      const table = el("table"),
+        labels = el("tr")
+      for (const key of ["Label", "Value", "Share"]) labels.append(el("th", "", key))
+      table.append(labels)
+      for (const row of rows) {
+        const tr = el("tr")
+        for (const value of [
+          row.label,
+          format.format(row.value),
+          total ? ((100 * row.value) / total).toFixed(1) + "%" : "—",
+        ])
+          tr.append(el("td", "", value))
+        table.append(tr)
+      }
+      card.append(table)
+    } else {
+      const max = Math.max(1, ...rows.map((x) => x.value))
+      for (const row of rows) {
+        const line = el("div", "bar-row"),
+          track = el("div", "track"),
+          bar = el("div", "fill")
+        bar.style.width = (row.value * 100) / max + "%"
+        track.append(bar)
+        line.append(el("span", "", row.label), track, el("strong", "", format.format(row.value)))
+        card.append(line)
+      }
+    }
+  }
+  return card
+}

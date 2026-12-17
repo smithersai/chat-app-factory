@@ -1,0 +1,3 @@
+# One interactive card
+
+Show the same card in the transcript and a focused full-window workspace. Chart includes title, actual total and sortable horizontal bars with listed values or an accessible table. Plan includes a progress bar and native checkboxes. Provide real labeled controls. Do not use innerHTML for user data. Avoid horizontal scroll at 360px.

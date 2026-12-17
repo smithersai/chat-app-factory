@@ -1,0 +1,1 @@
+Urgent tasks first. Accept a leading ! on an item. Move these to the beginning in stable order and replace the marker with “Urgent · ”. Keep the rest in input order. Reject a bare marker. Count urgent items in the reply. Include mixed-order, invalid and plain examples.

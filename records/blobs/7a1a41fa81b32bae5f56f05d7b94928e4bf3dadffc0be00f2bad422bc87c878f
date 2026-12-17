@@ -1,0 +1,3 @@
+# Conversation controller
+
+Provide new chat, persistent history and drafts, quick prompts, keyboard send and Escape to restore from full size. Navigate via #view/ID, preserve the same reply when switching views, and handle reload, browser history and missing views. Do not invent a model. Show real workflow names and clear errors. First visit runs the configured comparison as a labeled example. A new thread starts empty.

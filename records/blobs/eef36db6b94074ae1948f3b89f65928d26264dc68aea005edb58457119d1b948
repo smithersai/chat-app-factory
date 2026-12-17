@@ -1,0 +1,55 @@
+import { createServer } from "node:http"
+import { readFile } from "node:fs/promises"
+import { ask } from "./workflow.js"
+const files = new Map([
+  ["/", "public/index.html"],
+  ["/settings.json", "settings.json"],
+  ...["app.css", "chat.mjs", "view.mjs", "session.mjs"].map((n) => ["/" + n, "public/" + n]),
+])
+export function listen(port = 0) {
+  const server = createServer(async (req, res) => {
+    const send = (status, body, type = "application/json") => {
+      res.writeHead(status, {
+        "Content-Type": type + "; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-store",
+        "Content-Security-Policy":
+          "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      })
+      res.end(body)
+    }
+    try {
+      const host = "127.0.0.1:" + server.address().port
+      if (req.headers.host !== host || (req.headers.origin && req.headers.origin !== "http://" + host))
+        return send(403, "{}")
+      const f = files.get(req.url)
+      if (req.method === "GET" && f)
+        return send(
+          200,
+          await readFile(new URL("../" + f, import.meta.url)),
+          { css: "text/css", mjs: "text/javascript", html: "text/html", json: "application/json" }[
+            f.split(".").pop()
+          ],
+        )
+      if (req.method !== "POST" || req.url !== "/ask") return send(404, "{}")
+      if (!/^application\/json(?:;|$)/i.test(req.headers["content-type"] || "")) return send(415, "{}")
+      let bytes = 0
+      const chunks = []
+      for await (const part of req) {
+        bytes += part.length
+        if (bytes > 16384) return send(413, "{}")
+        chunks.push(part)
+      }
+      const { text } = JSON.parse(Buffer.concat(chunks).toString("utf8"))
+      if (typeof text !== "string" || !text.trim() || text.length > 2000 || /[\x00-\x1f\x7f]/.test(text))
+        return send(400, "{}")
+      const response = await ask(text)
+      send(200, JSON.stringify(response))
+    } catch (err) {
+      send(err instanceof SyntaxError || err instanceof TypeError ? 400 : 500, "{}")
+    }
+  })
+  return new Promise((resolve, reject) =>
+    server.once("error", reject).listen(port, "127.0.0.1", () => resolve(server)),
+  )
+}

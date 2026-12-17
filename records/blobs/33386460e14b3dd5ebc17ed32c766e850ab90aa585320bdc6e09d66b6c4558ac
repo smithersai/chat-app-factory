@@ -1,0 +1,20 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { listen } from "../src/server.mjs"
+test("loopback flow API", async (t) => {
+  const server = await listen()
+  t.after(() => server.close())
+  const url = "http://127.0.0.1:" + server.address().port
+  const ask = (text, headers = {}) =>
+    fetch(url + "/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify({ text }),
+    })
+  assert.equal((await (await ask("Compare books: A 2, B 12")).json()).reply.rows[1].value, 12)
+  assert.equal((await fetch(url + "/")).status, 200)
+  assert.equal((await ask("x", { origin: "https://example.org" })).status, 403)
+  assert.equal((await fetch(url + "/src/server.mjs")).status, 404)
+  assert.equal((await ask(null)).status, 400)
+  assert.equal((await ask("x".repeat(17000))).status, 413)
+})

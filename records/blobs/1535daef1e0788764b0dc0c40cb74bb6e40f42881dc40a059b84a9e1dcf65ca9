@@ -1,0 +1,202 @@
+import { open } from "./session.mjs"
+import { render } from "./view.mjs"
+export function viewId(hash) {
+  return /^#view\/([a-zA-Z0-9_-]+)$/.exec(hash)?.[1]
+}
+const $ = (id) => document.getElementById(id)
+function el(tag, text, cls = "") {
+  const n = document.createElement(tag)
+  n.textContent = text
+  n.className = cls
+  return n
+}
+function button(text, fn) {
+  const b = el("button", text)
+  b.onclick = fn
+  return b
+}
+async function boot() {
+  const cfg = await (await fetch("/settings.json")).json()
+  const app = open(localStorage, cfg.name)
+  document.title = $("brand").textContent = cfg.name
+  if (/^#[a-f0-9]{6}$/i.test(cfg.accent)) document.documentElement.style.setProperty("--accent", cfg.accent)
+  const draft = $("draft"),
+    log = $("timeline")
+  let busy = false,
+    scroll = 0,
+    backTo
+  function status(s) {
+    $("status").textContent = s
+  }
+  function activate(id) {
+    document.body.classList.remove("drawer")
+    app.select(id)
+    draft.value = app.current().draft
+    paint()
+    log.scrollTop = log.scrollHeight
+    draft.focus()
+  }
+  function view(turn, full) {
+    return render(turn, full, (event, i) => {
+      if (event === "expand") {
+        scroll = log.scrollTop
+        backTo = turn.id
+        history.pushState({ expanded: true }, "", "#view/" + turn.id)
+        paint()
+        return
+      }
+      if (event === "collapse") return restore()
+      const before = full ? $("focus").scrollTop : log.scrollTop
+      app.change(turn.id, event, i)
+      paint()
+      const panel = full ? $("focus") : log
+      panel.scrollTop = before
+      const card = full ? panel : $(turn.id)
+      const selected =
+        event === "toggle" ? card.querySelectorAll("input")[i] : card.querySelector("." + event)
+      selected?.focus({ preventScroll: true })
+    })
+  }
+  function paint() {
+    const id = viewId(location.hash),
+      turn = id && app.find(id)
+    const focused = Boolean(turn && turn.reply.kind !== "text")
+    document.body.classList.toggle("expanded", focused)
+    $("app").hidden = focused
+    $("focus").hidden = !focused
+    if (focused) {
+      const thread = app.state.threads.find((t) => t.turns.includes(turn))
+      app.select(thread.id)
+      $("focus").replaceChildren(el("div", cfg.name + "   /   " + turn.flow, "byline"), view(turn, true))
+      $("focus").querySelector(".collapse").focus({ preventScroll: true })
+      return
+    }
+    if (location.hash) history.replaceState(null, "", location.pathname)
+    $("focus").replaceChildren()
+    const current = app.current()
+    $("threadTitle").textContent = current.title
+    draft.value = current.draft
+    $("threads").replaceChildren(
+      ...app.state.threads.map((t) => {
+        const b = button(t.title, () => activate(t.id))
+        if (t === current) b.setAttribute("aria-current", "page")
+        return b
+      }),
+    )
+    log.replaceChildren()
+    if (!current.turns.length)
+      log.append(el("h1", cfg.greeting, "intro"), el("p", "Try a workflow below or type /help.", "hint"))
+    for (const t of current.turns) {
+      const section = el("section", "", "answer")
+      section.id = t.id
+      section.append(
+        el("p", t.question, "question"),
+        el(
+          "div",
+          (t.example ? "Example   ·   " : "") + t.flow.replace("Workspace/", "") + "   /   Smithers",
+          "byline",
+        ),
+        el("p", t.reply.summary, "summary"),
+      )
+      if (t.reply.kind !== "text") section.append(view(t, false))
+      log.append(section)
+    }
+  }
+  function restore() {
+    if (history.state?.expanded) {
+      history.back()
+      return
+    }
+    history.replaceState(null, "", location.pathname)
+    paint()
+    draft.focus()
+  }
+  window.addEventListener("popstate", () => {
+    paint()
+    if (!location.hash) {
+      log.scrollTop = scroll
+      ;($(backTo)?.querySelector(".expand") || draft).focus({ preventScroll: true })
+    }
+  })
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (location.hash) restore()
+      document.body.classList.remove("drawer")
+    }
+  })
+  $("menu").onclick = () => document.body.classList.toggle("drawer")
+  $("new").onclick = () => {
+    app.create()
+    activate(app.state.active)
+  }
+  $("clear").onclick = () => {
+    if (confirm("Delete this conversation from this browser?")) {
+      app.clear()
+      activate(app.state.active)
+    }
+  }
+  draft.oninput = () => {
+    try {
+      app.draft(draft.value)
+    } catch {
+      status("Local storage is full. Your draft could not be saved.")
+    }
+  }
+  draft.onkeydown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault()
+      $("composer").requestSubmit()
+    }
+  }
+  async function send(text, example = false) {
+    const question = text.replace(/[\r\n\t]+/g, " ").trim()
+    if (!question || busy) return
+    const thread = app.current()
+    busy = true
+    $("send").disabled = true
+    status("Running workflow…")
+    try {
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: question }),
+      })
+      if (!response.ok) throw Error()
+      const data = await response.json()
+      app.append(thread.id, question, { ...data, example })
+      if (!example && thread === app.current() && draft.value === text) app.draft("")
+      paint()
+      if (thread === app.current()) log.scrollTop = log.scrollHeight
+      status("")
+    } catch {
+      status("Couldn’t run that workflow. Check the local server and try again.")
+    } finally {
+      busy = false
+      $("send").disabled = false
+    }
+  }
+  $("composer").onsubmit = (e) => {
+    e.preventDefault()
+    send(draft.value)
+  }
+  for (const [title, text] of [
+    ["Compare data", cfg.example],
+    ["Make a plan", cfg.checklist],
+    ["Help", "/help"],
+  ]) {
+    $("examples").append(
+      button(title, () => {
+        draft.value = text
+        draft.oninput()
+        draft.focus()
+        draft.select()
+      }),
+    )
+  }
+  paint()
+  if (!localStorage.getItem("workspace/v1/" + cfg.name)) await send(cfg.example, true)
+}
+if (typeof document !== "undefined")
+  boot().catch(() => {
+    $("status").textContent = "Couldn’t open this workspace. Check local browser storage and reload."
+  })

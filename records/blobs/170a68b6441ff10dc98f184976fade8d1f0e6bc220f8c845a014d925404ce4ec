@@ -1,0 +1,15 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { ordered } from "../public/view.mjs"
+test("sorting is reversible and stable", () => {
+  const rows = [1, 2, 2].map((value, index) => ({ label: String(index), value })),
+    turn = { reply: { rows } }
+  assert.deepEqual(
+    ordered({ ...turn, sorted: true }).map((x) => x.label),
+    ["1", "2", "0"],
+  )
+  assert.deepEqual(
+    ordered(turn).map((x) => x.label),
+    ["0", "1", "2"],
+  )
+})

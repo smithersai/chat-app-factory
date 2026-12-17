@@ -1,0 +1,14 @@
+import {reply} from "./contracts.mjs"
+export function plan(text) {
+  const input=text.replace(/^\/?plan\b\s*/i,""), colon=input.indexOf(":")
+  const steps=input.slice(colon+1).split(";").map(x=>x.trim())
+  const urgent=[], regular=[]
+  if(steps.length>32 || steps.some(x=>!x || x==="!"))
+    return reply("text","Add tasks","Use 1–32 items. Mark urgent tasks with ! before their name.")
+  for (const step of steps) {
+    if (step.startsWith("!")) urgent.push("Urgent · "+step.slice(1).trim())
+    else regular.push(step)
+  }
+  return reply("plan",colon>0?input.slice(0,colon):"Checklist",urgent.length+" urgent of "+steps.length+" tasks. Check them off as you go.",
+    urgent.concat(regular).map(label=>({label,value:0})))
+}

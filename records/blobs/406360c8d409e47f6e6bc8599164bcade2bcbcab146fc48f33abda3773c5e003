@@ -1,0 +1,3 @@
+# Durable local conversations
+
+Keep {threads,active} where each thread has id, title, turns and draft. Each turn has id, question, executionId, flow, reply and mode. Preserve state in browser storage, isolate conversations and keep a stable view ID across navigation. Do not persist secrets elsewhere.

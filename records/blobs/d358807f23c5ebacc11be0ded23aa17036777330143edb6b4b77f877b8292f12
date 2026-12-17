@@ -1,0 +1,31 @@
+import { reply } from "./contracts.mjs"
+export function compare(text) {
+  const input = text.replace(/^\/?compare\b\s*/i, "")
+  const colon = input.indexOf(":")
+  const title = colon > 0 ? input.slice(0, colon).trim() : "Comparison"
+  const bad = () =>
+    reply(
+      "text",
+      "Check your numbers",
+      "Try Compare visits: North 12, South 25. Use up to 32 labels and positive numbers or zero.",
+    )
+  const rows = []
+  for (const item of input.slice(colon + 1).split(",")) {
+    const m = item.trim().match(/^(.+?)\s+(\d+(?:\.\d+)?)$/)
+    if (!m || rows.length >= 32 || Number(m[2]) > Number.MAX_SAFE_INTEGER) return bad()
+    rows.push({ label: m[1], value: Number(m[2]) })
+  }
+  const total = rows.reduce((a, b) => a + b.value, 0)
+  const max = rows.reduce((a, b) => (a.value >= b.value ? a : b))
+  return reply(
+    "chart",
+    title,
+    Intl.NumberFormat("en-US", { maximumFractionDigits: 10 }).format(total) +
+      " in total. " +
+      max.label +
+      " leads with " +
+      max.value +
+      ".",
+    rows,
+  )
+}

@@ -1,0 +1,24 @@
+export function clean(input) {
+  if (typeof input !== "string" || !input.trim() || input.length > 2000 || /[\x00-\x1f\x7f]/.test(input))
+    throw new TypeError("Use a short line of text")
+  return input.trim()
+}
+export function reply(kind, title, summary, rows = []) {
+  if (
+    !["text", "chart", "plan"].includes(kind) ||
+    !Array.isArray(rows) ||
+    rows.length > 32 ||
+    (kind === "text") !== (rows.length === 0)
+  )
+    throw new TypeError("Invalid view")
+  return {
+    kind,
+    title: clean(title),
+    summary: clean(summary),
+    rows: rows.map(({ label, value }) => {
+      if (!Number.isFinite(value) || value < 0 || (kind === "plan" && value !== 0 && value !== 1))
+        throw new TypeError("Invalid data")
+      return { label: clean(label), value }
+    }),
+  }
+}

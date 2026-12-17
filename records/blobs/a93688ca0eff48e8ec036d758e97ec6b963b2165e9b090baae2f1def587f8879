@@ -1,0 +1,34 @@
+import { Action, Flow, Interpreter } from "@smthrs/flow"
+import { FlowEngine } from "@smthrs/engine"
+import { Node } from "@smthrs/plan"
+import { Effect, Layer, Schema } from "effect"
+import * as Digest from "effect/crypto/Digest"
+import * as SecureRandom from "effect/crypto/SecureRandom"
+import { clean, reply } from "./contracts.mjs"
+import { compare } from "./compare.mjs"
+import { plan } from "./plan.mjs"
+
+const payload={ text:Schema.String }
+const effects={reads:[] as string[], writes:[] as string[], tier:"sealed" as const, mode:"expected" as const, onConflict:"serialize" as const}
+function register(name:string, run:(text:string)=>unknown){
+ const action=Action.make(name+"/Render",{implementationVersion:"1",tier:"sealed",payload,success:Schema.Unknown,error:Schema.String,effects})
+ const flow=Flow.make(name,{payload,success:Schema.Unknown,error:Schema.String,effects,
+   body:Node.capture({name},input=>action.call(input))})
+ const impl=action.toLayer(({text})=>Effect.succeed(run(text)),{implementationVersion:"1"})
+ const runtime=Layer.mergeAll(Interpreter.layer(flow),impl,Layer.succeed(FlowEngine.SnapshotBoundary,{
+   snapshot:()=>Effect.succeed([]),diff:()=>Effect.succeed([]),restore:()=>Effect.void
+ })).pipe(Layer.provideMerge(Layer.mergeAll(FlowEngine.layerMemory,Action.layerImplementations,
+   Flow.layerExecutionIds(Flow.derived),Digest.layerWebCrypto,SecureRandom.layerWebCrypto)))
+ return async (text:string)=>{
+  const executionId=await Effect.runPromise(Effect.flatMap(SecureRandom.SecureRandom,r=>r.uuidV4()).pipe(Effect.provide(SecureRandom.layerWebCrypto)))
+  const result=await Effect.runPromise(flow.execute({text},{executionId}).pipe(Effect.provide(runtime)))
+  return {executionId,flow:name,reply:result}
+ }
+}
+const compareFlow=register("Workspace/Compare",compare)
+const planFlow=register("Workspace/Plan",plan)
+const helpFlow=register("Workspace/Help",()=>reply("text","Two local workflows","Compare values with “Compare visits: West 12, East 19” or make a checklist with “Plan a launch: Write; Test; Ship”."))
+export async function ask(input:string) {
+ const text=clean(input)
+ return (/^\/?compare\b/i.test(text)?compareFlow:/^\/?plan\b/i.test(text)?planFlow:helpFlow)(text)
+}

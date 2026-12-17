@@ -1,0 +1,25 @@
+{
+  "id":"fieldwork",
+  "architecture":"chat",
+  "scope":"local-workspace",
+  "language":"vibelang-web",
+  "files":{
+    "contracts":"src/contracts.mjs",
+    "compare":"src/compare.mjs",
+    "plan":"src/plan.mjs",
+    "workflow":"src/workflow.vibe",
+    "session":"public/session.mjs",
+    "view":"public/view.mjs",
+    "style":"public/app.css",
+    "shell":"public/index.html",
+    "chat":"public/chat.mjs",
+    "integration":"src/server.mjs"
+  },
+  "settings":{
+    "name":"Fieldwork",
+    "greeting":"What are we working on?",
+    "accent":"#4e4ccf",
+    "example":"Compare weekly signups: Mon 128, Tue 186, Wed 153, Thu 240, Fri 312, Sat 175, Sun 103",
+    "checklist":"Plan a launch: Review copy; Test on mobile; Publish release notes"
+  }
+}

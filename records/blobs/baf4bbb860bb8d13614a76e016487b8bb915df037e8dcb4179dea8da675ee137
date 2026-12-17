@@ -1,0 +1,7 @@
+{
+  "name": "Fieldwork",
+  "greeting": "What are we working on?",
+  "accent": "#4e4ccf",
+  "example": "Compare weekly signups: Mon 128, Tue 186, Wed 153, Thu 240, Fri 312, Sat 175, Sun 103",
+  "checklist": "Plan a launch: Review copy; Test on mobile; Publish release notes"
+}

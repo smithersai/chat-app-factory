@@ -1,0 +1,12 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { plan } from "../src/plan.mjs"
+test("priorities are stable and explicit",()=>{
+  const result=plan("Plan release: Write; ! Review; Test; !Ship")
+  assert.deepEqual(result.rows.map(r=>r.label),["Urgent · Review","Urgent · Ship","Write","Test"])
+  assert(result.rows.every(r=>r.value===0))
+  assert.match(result.summary,/2 urgent/)
+  assert.equal(plan("Plan: a; !").kind,"text")
+  assert.equal(plan("/plan Publish").rows[0].label,"Publish")
+  assert.equal(plan("/plan "+Array(33).fill("step").join(";")).kind,"text")
+})
