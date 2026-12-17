@@ -5,7 +5,15 @@ import { join, resolve } from "node:path"
 import { previewSteps, runFactory } from "../factory/engine.mjs"
 import { authorSettings } from "../factory/prompts.mjs"
 import { currentBundle } from "../factory/bundle.mjs"
-import product from "../products/default.json" with { type: "json" }
+import configured from "../products/default.json" with { type: "json" }
+// Exercise the recorded baseline independently of personal settings and choices.
+const records = JSON.parse(readFileSync("records/manifest.json", "utf8"))
+const config = Object.values(records.entries).find((e) => e.stepId === "rules")
+const product = {
+  ...configured,
+  choices: {},
+  settings: JSON.parse(readFileSync("records/blobs/" + config.outputs[0].sha256, "utf8")),
+}
 const settings = {
   product,
   author: authorSettings({}),
