@@ -196,6 +196,91 @@
       },
       "entryDigest": "321eaec5309a2b259c6c511b44ea1fd27a9dcaf2a4e72e54e33a0a2f4c508209"
     },
+    "key1_119a1dccf5e1b03b4fc4073aa07cf767aef82bf7463cfe6b548f79c1324b7ade": {
+      "stepKey": "key1_119a1dccf5e1b03b4fc4073aa07cf767aef82bf7463cfe6b548f79c1324b7ade",
+      "stepId": "style-doc",
+      "action": "fieldwork/style-doc",
+      "language": "language-independent",
+      "provider": "local",
+      "model": "markdown-v1",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/28242d4acce0fe905b6d4b01a56153035460837aa1ad8a2e44966a24e67b4ce2",
+      "recordedEventSeq": 28,
+      "createdAtMs": 1797577649900,
+      "outputs": [
+        {
+          "path": "docs/style.md",
+          "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_119a1dccf5e1b03b4fc4073aa07cf767aef82bf7463cfe6b548f79c1324b7ade",
+        "stepId": "style-doc",
+        "action": "fieldwork/style-doc",
+        "language": "language-independent",
+        "provider": "local",
+        "model": "markdown-v1",
+        "tools": [],
+        "promptSha256": "30e7790d66f1de31aa6d513e456fac709acb33d00c4af34fb6f11b198b1fee0c",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "3b886d50129e35b59cbc8c05bd38c30a49ded8025fd427dcfbe3df32b321f596",
+        "inputs": [
+          {
+            "path": "docs/contracts.md",
+            "sha256": "f25fbe0cf128276452c825f707a88f17f72f5a47f73fcae7a8be8d78c7a7ad82"
+          }
+        ],
+        "evidenceDigest": "9a109cbccaa885a9027f536c650db8c5ec84e1afcc12f3348a45d7b95a4e7671",
+        "receiptDigest": "67edb326496715e3df9311c7d963292c100c7778dfaff650adb2db972435bb2e",
+        "recipeDigest": "c788ba87e8f7a32ec570c92879a4b453f8c995803262ee939cc736f3b66e079f",
+        "outputsDigest": "071053a585b7d431c8b7457cf1ddb971be7f7b041c56a7f5e2e9a5bf748754f3"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+        "generation": {
+          "version": 1,
+          "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+          "action": "fieldwork/style-doc",
+          "model": "markdown-v1",
+          "promptSha256": "30e7790d66f1de31aa6d513e456fac709acb33d00c4af34fb6f11b198b1fee0c",
+          "taskSha256": "3b886d50129e35b59cbc8c05bd38c30a49ded8025fd427dcfbe3df32b321f596",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/contracts.md",
+              "sha256": "f25fbe0cf128276452c825f707a88f17f72f5a47f73fcae7a8be8d78c7a7ad82"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "docs/style.md",
+              "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+            }
+          ],
+          "origin": {
+            "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "c788ba87e8f7a32ec570c92879a4b453f8c995803262ee939cc736f3b66e079f",
+          "outputsDigest": "071053a585b7d431c8b7457cf1ddb971be7f7b041c56a7f5e2e9a5bf748754f3",
+          "receiptDigest": "67edb326496715e3df9311c7d963292c100c7778dfaff650adb2db972435bb2e"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "docs/style.md",
+            "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+          }
+        ],
+        "effectiveOutputsDigest": "071053a585b7d431c8b7457cf1ddb971be7f7b041c56a7f5e2e9a5bf748754f3",
+        "status": "unverified",
+        "evidenceDigest": "9a109cbccaa885a9027f536c650db8c5ec84e1afcc12f3348a45d7b95a4e7671"
+      },
+      "entryDigest": "0b87dc96812c7f3dad01d7adca8cdababf50778e546491fdcc235bb396737d7e"
+    },
     "key1_161012897badf14bd2e75b92a85f6c682759388de24d13c87c8af7b7707675ba": {
       "stepKey": "key1_161012897badf14bd2e75b92a85f6c682759388de24d13c87c8af7b7707675ba",
       "stepId": "view-doc",
@@ -474,6 +559,99 @@
         "evidenceDigest": "fff75662e8605163074aeafe07b1e4181e709ae2035e17d33335aca15aaf5084"
       },
       "entryDigest": "aba89a7b810ead4000c4ea336dbc17697ba36d863e2aba1a750e9f2dcd21d0d9"
+    },
+    "key1_240f3047b2dcfad0d2c8651756344be626d812f3ef19401ffd761852979fb7e5": {
+      "stepKey": "key1_240f3047b2dcfad0d2c8651756344be626d812f3ef19401ffd761852979fb7e5",
+      "stepId": "style-test",
+      "action": "fieldwork/style-test",
+      "language": "vibelang-web",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/28242d4acce0fe905b6d4b01a56153035460837aa1ad8a2e44966a24e67b4ce2",
+      "recordedEventSeq": 29,
+      "createdAtMs": 1797577650018,
+      "outputs": [
+        {
+          "path": "tests/style.test.mjs",
+          "sha256": "2406b91ac1194f5efc886ddf7dee8e8d375209114ab3ef57b50e53e33a32625d"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_240f3047b2dcfad0d2c8651756344be626d812f3ef19401ffd761852979fb7e5",
+        "stepId": "style-test",
+        "action": "fieldwork/style-test",
+        "language": "vibelang-web",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "81db05efe254619068f8483d012eb636a7a0f50828d25783db76b402760fb9bf",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "4354c541445e0ba14f68b1f53e6f875f259efdca395d971a0e5cf549a9802193",
+        "inputs": [
+          {
+            "path": "docs/style.md",
+            "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "bf27a56b1a8b7a05cf8e425560665a490ab33efdc7aac5da3cefa56e431df525"
+          }
+        ],
+        "evidenceDigest": "3f257202e33f16fc128259636a8420d8515159409c12db21a8b2782146b85fa1",
+        "receiptDigest": "c18cb3d0d10acbab4734e2659bd9af3b3713e524aa71e79a08ea23406815f8f3",
+        "recipeDigest": "f49126c51d4b1063a6adabb219c8c5c63b872618b2467723cb71cf02d2e941ca",
+        "outputsDigest": "c7fd6c2011849160a7a78147aa23d532290742b44899c7a4af899fb106b763fd"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+        "generation": {
+          "version": 1,
+          "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+          "action": "fieldwork/style-test",
+          "model": "codex-session",
+          "promptSha256": "81db05efe254619068f8483d012eb636a7a0f50828d25783db76b402760fb9bf",
+          "taskSha256": "4354c541445e0ba14f68b1f53e6f875f259efdca395d971a0e5cf549a9802193",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/style.md",
+              "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "bf27a56b1a8b7a05cf8e425560665a490ab33efdc7aac5da3cefa56e431df525"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "tests/style.test.mjs",
+              "sha256": "2406b91ac1194f5efc886ddf7dee8e8d375209114ab3ef57b50e53e33a32625d"
+            }
+          ],
+          "origin": {
+            "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "f49126c51d4b1063a6adabb219c8c5c63b872618b2467723cb71cf02d2e941ca",
+          "outputsDigest": "c7fd6c2011849160a7a78147aa23d532290742b44899c7a4af899fb106b763fd",
+          "receiptDigest": "c18cb3d0d10acbab4734e2659bd9af3b3713e524aa71e79a08ea23406815f8f3"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "tests/style.test.mjs",
+            "sha256": "2406b91ac1194f5efc886ddf7dee8e8d375209114ab3ef57b50e53e33a32625d"
+          }
+        ],
+        "effectiveOutputsDigest": "c7fd6c2011849160a7a78147aa23d532290742b44899c7a4af899fb106b763fd",
+        "status": "unverified",
+        "evidenceDigest": "3f257202e33f16fc128259636a8420d8515159409c12db21a8b2782146b85fa1"
+      },
+      "entryDigest": "4abe2c33f3a82f8140cd845b0dfe1ed1bc3a1aae08f8d6e91bc5838d04e8b83d"
     },
     "key1_279076072ea99967dded40947c11b77445831810860abe9395d7634269f0c084": {
       "stepKey": "key1_279076072ea99967dded40947c11b77445831810860abe9395d7634269f0c084",
@@ -1293,6 +1471,107 @@
         "evidenceDigest": "e5df0e8667dbd82dfe5b5959662bd7f0d099d93d759e462a6d6698554b4d54b6"
       },
       "entryDigest": "40d368eaa832b66cd0940da38e737d63e010a1ee81a3572cfb9937bb54ef0bc6"
+    },
+    "key1_6df6de51ee8789c61c6352b1065fa0b59e369dabffb7a0e8b57e297e5c27e2e6": {
+      "stepKey": "key1_6df6de51ee8789c61c6352b1065fa0b59e369dabffb7a0e8b57e297e5c27e2e6",
+      "stepId": "style",
+      "action": "fieldwork/style",
+      "language": "vibelang-web",
+      "provider": "interactive",
+      "model": "codex-session",
+      "tools": [],
+      "recordedRunId": "flows.companion/generation/28242d4acce0fe905b6d4b01a56153035460837aa1ad8a2e44966a24e67b4ce2",
+      "recordedEventSeq": 30,
+      "createdAtMs": 1797577650034,
+      "outputs": [
+        {
+          "path": "public/app.css",
+          "sha256": "a3add512f5c1fc7a91e862a1703a6c1da788332fa5b94dafcb8f2fe794bcd277"
+        }
+      ],
+      "meta": {
+        "stepKey": "key1_6df6de51ee8789c61c6352b1065fa0b59e369dabffb7a0e8b57e297e5c27e2e6",
+        "stepId": "style",
+        "action": "fieldwork/style",
+        "language": "vibelang-web",
+        "provider": "interactive",
+        "model": "codex-session",
+        "tools": [],
+        "promptSha256": "9a2958600b73c9b405d2d106959bc53cf1c5dd183e0b5be819406db2e0d15076",
+        "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+        "taskSha256": "09a7bd1ca21542787077201ee925391e734867cb29fb2a00aa0a1456017c9fbb",
+        "inputs": [
+          {
+            "path": "docs/style.md",
+            "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+          },
+          {
+            "path": "src/contracts.mjs",
+            "sha256": "bf27a56b1a8b7a05cf8e425560665a490ab33efdc7aac5da3cefa56e431df525"
+          },
+          {
+            "path": "tests/style.test.mjs",
+            "sha256": "2406b91ac1194f5efc886ddf7dee8e8d375209114ab3ef57b50e53e33a32625d"
+          }
+        ],
+        "evidenceDigest": "9130008b34172c832af89a7f316c02babea666dc2a2c91fee1c065394170a075",
+        "receiptDigest": "91f3ebc40db1cc57d428e6950431ffb2893d520cd32cce680be1b71ae8791155",
+        "recipeDigest": "b2ded6f5877974cb5ccdd57fe8096facbcb090f7ea9802becb149e08d494f054",
+        "outputsDigest": "5f9305d94c2ae38676731a3b7c212d865720a8b3caa41cb830069535e07c2b51"
+      },
+      "evidence": {
+        "version": 1,
+        "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+        "generation": {
+          "version": 1,
+          "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+          "action": "fieldwork/style",
+          "model": "codex-session",
+          "promptSha256": "9a2958600b73c9b405d2d106959bc53cf1c5dd183e0b5be819406db2e0d15076",
+          "taskSha256": "09a7bd1ca21542787077201ee925391e734867cb29fb2a00aa0a1456017c9fbb",
+          "systemSha256": "6f20ae7bda4c4237b01dbc71a4707e14bfbf781b3325b6b8c2f674a324238d60",
+          "inputs": [
+            {
+              "path": "docs/style.md",
+              "sha256": "3ad9d862170ec7ae82bbf5071170e551c2ad9f9361a9848efc7540375873360a"
+            },
+            {
+              "path": "src/contracts.mjs",
+              "sha256": "bf27a56b1a8b7a05cf8e425560665a490ab33efdc7aac5da3cefa56e431df525"
+            },
+            {
+              "path": "tests/style.test.mjs",
+              "sha256": "2406b91ac1194f5efc886ddf7dee8e8d375209114ab3ef57b50e53e33a32625d"
+            }
+          ],
+          "outputs": [
+            {
+              "path": "public/app.css",
+              "sha256": "a3add512f5c1fc7a91e862a1703a6c1da788332fa5b94dafcb8f2fe794bcd277"
+            }
+          ],
+          "origin": {
+            "executionId": "product-vibelang-web-388b94f2-e6df-47e3-a70f-f031852f00f3",
+            "reused": false,
+            "priorReceiptDigest": null
+          },
+          "recipeDigest": "b2ded6f5877974cb5ccdd57fe8096facbcb090f7ea9802becb149e08d494f054",
+          "outputsDigest": "5f9305d94c2ae38676731a3b7c212d865720a8b3caa41cb830069535e07c2b51",
+          "receiptDigest": "91f3ebc40db1cc57d428e6950431ffb2893d520cd32cce680be1b71ae8791155"
+        },
+        "repairs": [],
+        "checks": [],
+        "effectiveOutputs": [
+          {
+            "path": "public/app.css",
+            "sha256": "a3add512f5c1fc7a91e862a1703a6c1da788332fa5b94dafcb8f2fe794bcd277"
+          }
+        ],
+        "effectiveOutputsDigest": "5f9305d94c2ae38676731a3b7c212d865720a8b3caa41cb830069535e07c2b51",
+        "status": "unverified",
+        "evidenceDigest": "9130008b34172c832af89a7f316c02babea666dc2a2c91fee1c065394170a075"
+      },
+      "entryDigest": "a4be987201259086883c84d664c756cff350c7f6ea712095a71f187ab3be8797"
     },
     "key1_761e12cb8995ca20ca32d1e8f57c5a5c88fc5d541cfce75144473405c1ed31e8": {
       "stepKey": "key1_761e12cb8995ca20ca32d1e8f57c5a5c88fc5d541cfce75144473405c1ed31e8",

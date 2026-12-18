@@ -1,0 +1,18 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+test("styles are local and adapt to the user", () => {
+  const css = readFileSync(new URL("../public/app.css", import.meta.url), "utf8")
+  for (const feature of [":focus-visible", "prefers-reduced-motion", "max-width", "--accent"])
+    assert(css.includes(feature))
+  assert.doesNotMatch(css, /https?:|@import/i)
+})
+
+test("the mobile composer and chart adapt without obscuring content", () => {
+  const css = readFileSync(new URL("../public/app.css", import.meta.url), "utf8")
+  assert.match(css, /#composer:focus-within\s*\{[^}]*box-shadow:/)
+  assert.match(css, /env\(safe-area-inset-bottom/)
+  assert.match(css, /\.bar-row \.track\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/)
+  assert.match(css, /textarea\s*\{[^}]*font-size:\s*16px/)
+  assert.match(css, /prefers-reduced-motion:\s*no-preference/)
+})
